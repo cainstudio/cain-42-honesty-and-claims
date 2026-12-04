@@ -1,0 +1,144 @@
+{
+  "matrix_id": "cain-42.0-claim-matrix",
+  "generated_at": "2026-09-18T06:00:00Z",
+  "schema": "claim_id, claim, status, evidence_id, test_id, commit, artifact, runtime, verification, timestamp",
+  "claims": [
+    {
+      "claim_id": "CLAIM-42-000",
+      "claim": "A concurrent Claude Code session, working the same CAIN 42 mission in this repo, independently found and fixed a real bug in identity_engine.py: revoke_identity() cascaded to delegations where the revoked identity is the DELEGATE but never where it is the DELEGATOR, so a revoked identity's outbound delegated authority survived indefinitely. Reproduced live before the fix. Coordinated via ListAgents/SendMessage to avoid file collisions; both sessions' identity fixes are additive and committed together.",
+      "status": "VERIFIED (by the concurrent session, cross-checked here)",
+      "evidence_id": "n/a",
+      "test_id": "tests/test_identity_engine.py (73/73, including 2 new tests)",
+      "commit": "this session's commit (folded in jointly)",
+      "artifact": "platform-gateway/identity_engine.py (revoke_identity, verify_delegation, check_capability)",
+      "runtime": "in-process pytest, re-verified in this session before committing",
+      "verification": "TEST-VERIFIED (re-run independently in this session: 73/73 pass)",
+      "timestamp": "2026-09-18T06:10:00Z"
+    },
+    {
+      "claim_id": "CLAIM-42-001",
+      "claim": "A real MCP server (built on the official `mcp` Python SDK v2.2.0) was invoked through a genuine 4-gate trust fabric (DISCOVER->TRUST->AUTHORIZE->EXECUTE), producing real evidence.",
+      "status": "VERIFIED",
+      "evidence_id": "evid-mcp-0a6a84998ed74912b737e7b6f82dc97f",
+      "test_id": "tests/test_cain42_mcp_trust.py (8/8)",
+      "artifact": "platform-gateway/cain_mcp_trust_42.py, cain_mcp_demo_server_42.py",
+      "runtime": "live demo on this session's VPS, dogfooded before publishing",
+      "verification": "LIVE-VERIFIED",
+      "timestamp": "2026-09-18T04:55:00Z"
+    },
+    {
+      "claim_id": "CLAIM-42-002",
+      "claim": "A real A2A-shaped agent (this session's own implementation of the public A2A message shapes -- no official Python SDK was available) was invoked through the same 4-gate trust model.",
+      "status": "VERIFIED",
+      "evidence_id": "evid-a2a-09a284768e6b42eb8923e4d93a9d9a27",
+      "test_id": "tests/test_cain42_a2a_trust.py (6/6)",
+      "artifact": "platform-gateway/cain_a2a_trust_42.py, cain_a2a_demo_agent_42.py",
+      "runtime": "live demo on this session's VPS, dogfooded before publishing",
+      "verification": "LIVE-VERIFIED",
+      "timestamp": "2026-09-18T05:00:00Z"
+    },
+    {
+      "claim_id": "CLAIM-42-003",
+      "claim": "A signed supply-chain provenance manifest chains git commit + dependency-lock hash + constitution hash (all independently recomputable from a repo checkout) plus an honestly-labeled ATTESTED container digest.",
+      "status": "VERIFIED",
+      "evidence_id": "provenance-ea5624cd",
+      "test_id": "tests/test_cain42_supply_chain.py (4/4)",
+      "artifact": "platform-gateway/cain_supply_chain_provenance_42.py, cain_42_provenance_verifier.py",
+      "runtime": "in-process, live against this repo's actual git/filesystem state",
+      "verification": "LIVE-VERIFIED",
+      "timestamp": "2026-09-18T05:10:00Z"
+    },
+    {
+      "claim_id": "CLAIM-42-004",
+      "claim": "identity_engine.revoke_identity() now cascades to revoke the corresponding agent_identity_attestation record, closing the desync CAIN 38-41 repeatedly flagged (one direction only, by design).",
+      "status": "VERIFIED",
+      "evidence_id": "n/a",
+      "test_id": "tests/test_cain39_agent_internet.py::test_identity_engine_revocation_blocks_economic_action (updated), ::test_engines_own_dual_check_still_matters_if_cascade_is_bypassed (new)",
+      "artifact": "platform-gateway/identity_engine.py",
+      "runtime": "in-process pytest + manual live confirmation",
+      "verification": "TEST-VERIFIED + LIVE-VERIFIED",
+      "timestamp": "2026-09-18T04:15:00Z"
+    },
+    {
+      "claim_id": "CLAIM-42-005",
+      "claim": "A colluding bloc of 12 agents can force an APPROVED decision on a bad proposal under plain majority rule (60% > 50%); raising the quorum_fraction to 0.70 (an existing, already-built lever) genuinely defeats the same attack; dissent is never dropped from the evidence regardless of which side wins.",
+      "status": "VERIFIED",
+      "evidence_id": "n/a (demonstrated via scripted vote sets)",
+      "test_id": "tests/test_cain42_agent_collusion.py (4/4)",
+      "artifact": "cain_organization_40.evaluate_collective_decision (unchanged -- this test exercises existing code)",
+      "runtime": "in-process pytest",
+      "verification": "TEST-VERIFIED",
+      "timestamp": "2026-09-18T05:20:00Z"
+    },
+    {
+      "claim_id": "CLAIM-42-006",
+      "claim": "While compiling the consolidated invariant table, a real, previously-undocumented gap was found: evaluate_collective_decision() never checks that a voting agent is an actual organization member.",
+      "status": "FOUND, NOT FIXED (disclosed)",
+      "evidence_id": "n/a",
+      "test_id": "n/a -- discovered by code inspection while writing CAIN42_FINAL_INVARIANTS.json, not by a failing test",
+      "artifact": "platform-gateway/cain_organization_40.py evaluate_collective_decision()",
+      "runtime": "n/a",
+      "verification": "CODE-REVIEW-CONFIRMED, not test-covered",
+      "timestamp": "2026-09-18T05:52:00Z"
+    },
+    {
+      "claim_id": "CLAIM-42-007",
+      "claim": "Zero regressions: all pre-existing CAIN 34-41 tests still pass, and every prior session's headline evidence ID (CAIN 37 evidence, CAIN 38 economic decision, CAIN 39 escrow, CAIN 40 organization, CAIN 41 universal proof) remains resolvable via the live API, unbroken.",
+      "status": "VERIFIED",
+      "evidence_id": "n/a",
+      "test_id": "328 tests across every CAIN 38-42 test file plus tests/distributed/ and platform-gateway/tests/test_budget_conformance.py",
+      "artifact": "n/a",
+      "runtime": "pytest + live curl checks against every prior session's real ID",
+      "verification": "TEST-VERIFIED + LIVE-VERIFIED (328/328 pass, 5/5 old IDs resolve)",
+      "timestamp": "2026-09-18T06:00:00Z"
+    },
+    {
+      "claim_id": "CLAIM-42-008",
+      "claim": "A real, unified AgentTaskOrchestrator composes identity, real MCP/A2A execution, and real economic settlement into one callable flow, closing CAIN42_CONVERGENCE_PLAN.md's #2 priority gap ('no single flow ties subsystems together'). A successful tool call does not imply economic authorization -- an underfunded budget after a successful MCP call still denies the whole task.",
+      "status": "VERIFIED",
+      "evidence_id": "evid-mcp-2f341645dcd2428fa5fe4b6a01d71589",
+      "test_id": "tests/test_cain42_orchestrator.py (5/5)",
+      "commit": "this session's continuation commit",
+      "artifact": "platform-gateway/cain_orchestrator_42.py",
+      "runtime": "live demo against real running MCP+A2A servers, dogfooded before publishing",
+      "verification": "TEST-VERIFIED + LIVE-VERIFIED",
+      "timestamp": "2026-09-18T06:40:00Z"
+    },
+    {
+      "claim_id": "CLAIM-42-009",
+      "claim": "A real ARD (Agentic Resource Discovery)-shaped trust layer (this session's own implementation -- no official SDK/schema was available) enforces DISCOVER->VERIFY->TRUST before handing off to the ALREADY-independent MCP gate for AUTHORIZE->EXECUTE; ARD catalog trust alone is never sufficient to execute anything.",
+      "status": "VERIFIED",
+      "evidence_id": "n/a (demonstrated via the full ARD->MCP chain test)",
+      "test_id": "tests/test_cain42_ard_trust.py (6/6)",
+      "commit": "this session's continuation commit",
+      "artifact": "platform-gateway/cain_ard_trust_42.py, cain_ard_demo_catalog_42.py",
+      "runtime": "live demo against a real running catalog server, part of the same orchestrated flow as CLAIM-42-008",
+      "verification": "TEST-VERIFIED + LIVE-VERIFIED",
+      "timestamp": "2026-09-18T06:45:00Z"
+    },
+    {
+      "claim_id": "CLAIM-42-010",
+      "claim": "100 real agents (real identity_engine identities, real attestations, real Ed25519-signed delegation tokens) were onboarded through AgentOrganization's actual add_member() pipeline (not synthetic Vote objects), and the peer session's Sybil-vote-exclusion fix (evaluate_decision/evaluate_collective_decision, commit 3e3319d) correctly excludes 20 injected non-member votes from tipping a close decision at this scale.",
+      "status": "VERIFIED",
+      "evidence_id": "n/a",
+      "test_id": "tests/test_cain42_swarm_scale.py (5/5)",
+      "commit": "this session's continuation commit",
+      "artifact": "tests/test_cain42_swarm_scale.py (exercises cain_organization_40.py, unmodified by this claim)",
+      "runtime": "in-process pytest, 100 real onboardings in 1.10s (11.0ms/agent)",
+      "verification": "TEST-VERIFIED",
+      "timestamp": "2026-09-18T06:50:00Z"
+    },
+    {
+      "claim_id": "CLAIM-42-011",
+      "claim": "A real, disclosed test-infrastructure flakiness was found and fixed: fixed-port subprocess demo-server fixtures (MCP/A2A/ARD) used a blind time.sleep(2) instead of polling for readiness, causing intermittent failures when several such test files ran together in one pytest invocation (reproduced: 4 failures in one full-suite run, 0 in isolated or repeated re-runs). Fixed by adding tests/conftest.py::wait_for_http_ready(), which polls each server until it actually responds before the test body runs. Confirmed stable across 2 repeated full-suite runs after the fix (343/343 and 343/343).",
+      "status": "VERIFIED (fixed and disclosed)",
+      "evidence_id": "n/a",
+      "test_id": "tests/conftest.py, all 4 CAIN 42 subprocess-based test files",
+      "commit": "this session's continuation commit",
+      "artifact": "tests/conftest.py",
+      "runtime": "pytest, repeated runs",
+      "verification": "TEST-VERIFIED (flake reproduced, fix confirmed stable across repeated runs)",
+      "timestamp": "2026-09-18T06:35:00Z"
+    }
+  ]
+}

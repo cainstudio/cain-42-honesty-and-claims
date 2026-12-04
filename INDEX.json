@@ -1,0 +1,27 @@
+[
+ {
+  "file": "docs/artifacts/valuation/CAIN42_PUBLIC_CLAIM_MATRIX.md",
+  "sha256": "41453fa67213af618d6d1bd0586426d95aaadab1774c6c92fa6332550b210489",
+  "bytes": 7175
+ },
+ {
+  "file": "docs/docs/strategy/CLAIM-DRIFT-CORRECTIONS-2026-11-15.md",
+  "sha256": "b6e9e9fa4902d0a27328ca974af2b1d59c41a11894bb277803f9e6fc630dc0be",
+  "bytes": 4712
+ },
+ {
+  "file": "docs/CAIN_42_CLAIM_MATRIX.json",
+  "sha256": "17677f61d1395862ecbc80d4cff388fa65f88b5f7a51869c2694dd4985d5d7eb",
+  "bytes": 10098
+ },
+ {
+  "file": "docs/artifacts/valuation/E42_DELTA_v2_PUBLIC_FIGURE_CONFLICT.md",
+  "sha256": "7808f1531f74b0921c905d3be62164fec1da098889c9661db478393a75ccceb2",
+  "bytes": 4535
+ },
+ {
+  "file": "docs/reports/Verifiable AI agent evidence portal.md",
+  "sha256": "2b5dc08997f002e550d8bea0e3b4d255a8de94239631ceb190d9b64169da8666",
+  "bytes": 30036
+ }
+]
